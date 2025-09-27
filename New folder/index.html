@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Starconnect Tickets — Celebrity Management & PR</title>
+  <meta name="description" content="Celebrity management, PR, and bookings for TV, events, and brand partnerships." />
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* Reset and Base Styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+      color: #333;
+    }
+    
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    
+    /* Header & Navigation */
+    header {
+      background: #fff;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 0;
+    }
+    
+    .logo {
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+      color: #000;
+      font-weight: 800;
+      font-size: 1.5rem;
+    }
+    
+    .logo-mark {
+      display: inline-block;
+      width: 24px;
+      height: 24px;
+      background: #000;
+      margin-right: 10px;
+      border-radius: 4px;
+    }
+    
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 30px;
+    }
+    
+    nav a {
+      text-decoration: none;
+      color: #333;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+    
+    nav a:hover {
+      color: #000;
+    }
+    
+    .btn {
+      display: inline-block;
+      padding: 10px 20px;
+      background: #000;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 6px;
+      font-weight: 500;
+      transition: all 0.3s;
+    }
+    
+    .btn.secondary {
+      background: transparent;
+      color: #000;
+      border: 1px solid #000;
+    }
+    
+    .btn:hover {
+      opacity: 0.9;
+      transform: translateY(-2px);
+    }
+    
+    /* Hamburger Menu */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      width: 30px;
+      height: 21px;
+      cursor: pointer;
+      background: transparent;
+      border: none;
+    }
+    
+    .hamburger span {
+      height: 3px;
+      width: 100%;
+      background: #000;
+      border-radius: 3px;
+      transition: all 0.3s;
+    }
+    
+    /* Mobile Navigation */
+    .mobile-nav {
+      position: fixed;
+      top: 0;
+      right: -100%;
+      width: 80%;
+      max-width: 400px;
+      height: 100vh;
+      background: #fff;
+      box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+      padding: 80px 30px 30px;
+      transition: right 0.3s ease;
+      z-index: 999;
+    }
+    
+    .mobile-nav.active {
+      right: 0;
+    }
+    
+    .mobile-nav ul {
+      list-style: none;
+    }
+    
+    .mobile-nav li {
+      margin-bottom: 20px;
+    }
+    
+    .mobile-nav a {
+      text-decoration: none;
+      color: #333;
+      font-size: 1.2rem;
+      font-weight: 500;
+      display: block;
+      padding: 10px 0;
+    }
+    
+    .close-menu {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+    
+    .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.5);
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s;
+      z-index: 998;
+    }
+    
+    .overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+    
+    /* Hero Section */
+    .hero {
+      padding: 80px 0;
+      background: #f8f9fa;
+    }
+    
+    .hero-wrap {
+      display: flex;
+      align-items: center;
+      gap: 50px;
+    }
+    
+    .hero-wrap > div {
+      flex: 1;
+    }
+    
+    .pill {
+      display: inline-block;
+      background: #000;
+      color: #fff;
+      padding: 5px 15px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      margin-bottom: 20px;
+    }
+    
+    h1 {
+      font-size: 3rem;
+      margin-bottom: 20px;
+      line-height: 1.2;
+    }
+    
+    .hero p {
+      font-size: 1.2rem;
+      margin-bottom: 30px;
+      color: #666;
+    }
+    
+    .hero-cta {
+      display: flex;
+      gap: 15px;
+    }
+    
+    .hero-card img {
+      width: 100%;
+      border-radius: 14px;
+    }
+    
+    /* Services */
+    #services {
+      padding: 80px 0;
+    }
+    
+    .section-head {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+    
+    h2 {
+      font-size: 2.5rem;
+      margin-bottom: 15px;
+    }
+    
+    .muted {
+      color: #666;
+    }
+    
+    .services {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+    }
+    
+    .card {
+      background: #fff;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+      transition: transform 0.3s;
+    }
+    
+    .card:hover {
+      transform: translateY(-5px);
+    }
+    
+    .icon {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+    }
+    
+    /* Roster */
+    #roster {
+      padding: 80px 0;
+      background: #f8f9fa;
+    }
+    
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 30px;
+    }
+    
+    .talent {
+      background: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    }
+    
+    .photo img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+    }
+    
+    .meta {
+      padding: 20px;
+    }
+    
+    /* Testimonials */
+    #testimonials {
+      padding: 80px 0;
+    }
+    
+    .testimonials {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+    }
+    
+    .quote {
+      font-style: italic;
+      margin-bottom: 15px;
+    }
+    
+    /* Contact */
+    #contact {
+      padding: 80px 0;
+      background: #f8f9fa;
+    }
+    
+    form {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: 500;
+    }
+    
+    input, textarea {
+      width: 100%;
+      padding: 12px 15px;
+      margin-bottom: 20px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      font-family: inherit;
+    }
+    
+    textarea {
+      min-height: 150px;
+    }
+    
+      footer {
+            background: #2c3e50;
+            color: #ddd;
+            padding: 40px 0 20px;
+            margin-top: 60px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .footer-column h3 {
+            color: white;
+            margin-bottom: 20px;
+            font-size: 18px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-column h3:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: #4ecdc4;
+        }
+        
+        .footer-column p {
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-column ul li a {
+            color: #bdc3c7;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-size: 14px;
+        }
+        
+        .footer-column ul li a:hover {
+            color: #4ecdc4;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            margin-top: 30px;
+            border-top: 1px solid #3a4a5d;
+            font-size: 14px;
+            color: #7f8c8d;
+        }
+    
+    .foot {
+      display: flex;
+      justify-content: center;
+    }
+    
+    /* Responsive Design */
+    @media (max-width: 992px) {
+      .hero-wrap {
+        flex-direction: column;
+      }
+      
+      h1 {
+        font-size: 2.5rem;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .hamburger {
+        display: flex;
+      }
+      
+      nav ul {
+        display: none;
+      }
+      
+      .nav-cta {
+        display: none;
+      }
+      
+      .hero-cta {
+        flex-direction: column;
+      }
+      
+      .hero-cta .btn {
+        text-align: center;
+      }
+    }
+    
+    @media (max-width: 576px) {
+      h1 {
+        font-size: 2rem;
+      }
+      
+      h2 {
+        font-size: 1.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+   <!-- Header -->
+  <header>
+    <div class="container nav" aria-label="Top navigation">
+      <a href="#" class="logo">
+        <span>StarConnect&nbsp;Tickets</span>
+      </a>
+      <nav aria-label="Primary">
+        <ul>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#roster">Talent</a></li>
+          <li><a href="#testimonials">Clients</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="nav-cta">
+        <a class="btn secondary" href="#contact" aria-label="Make an enquiry">Enquire</a>
+      </div>
+
+      <!-- Mobile nav -->
+      <div class="mobile-nav" id="mobile-nav">
+        <button class="close-btn" onclick="closeMobileNav()" aria-label="Close navigation">
+          <i class="fas fa-times"></i>
+        </button>
+            <ul>
+          <li><a href="#services" onclick="closeMobileNav()">Services</a></li>
+          <li><a href="#roster" onclick="closeMobileNav()">Talent</a></li>
+          <li><a href="#testimonials" onclick="closeMobileNav()">Clients</a></li>
+          <li><a href="#contact" onclick="closeMobileNav()">Contact</a></li>
+        </ul>
+        <div class="enquire-link" style="margin-top: 30px;">
+          <a href="#contact" onclick="closeMobileNav()">ENQUIRE</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Overlay -->
+    <div class="overlay" id="overlay"></div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-wrap">
+      <div>
+        <span class="pill">Celebrity Management & PR</span>
+        <h1>About Us</h1>
+        <p>
+          We know what it feels like to dream about meeting your favorite celebrity, being in the crowd at a once-in-a-lifetime show, or finally getting that selfie with the star who inspires you. That’s why we created StarConnect Tickets—a place where fans can turn those dreams into real experiences.
+        </p>
+        <p>
+          Our mission is simple: to connect fans with the celebrities they love, in the most fun, safe, and unforgettable way possible. From concerts and live shows to exclusive meet-and-greets, we make it easy to discover and book tickets to events that bring you closer to the stars.
+        </p>
+        <p>
+          At the end of the day, it’s not just about tickets—it’s about moments, memories, and stories you’ll tell for a lifetime.
+        </p>
+      </div>
+       <div class="hero-card" aria-hidden="true">
+        <img src="https://images.unsplash.com/photo-1515169067865-5387ec356754?q=80&w=1200&auto=format&fit=crop" alt="Concert crowd with bright lights" style="border-radius:14px;aspect-ratio:4/3;object-fit:cover">
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services">
+    <div class="container">
+      <div class="section-head">
+        <h2>What we do</h2>
+        <p class="muted">Full-service representation for media, brands and events.</p>
+      </div>
+
+      <div class="services">
+        <article class="card">
+          <div class="icon"><i class="fas fa-video"></i></div>
+          <h3>Meet and Greet</h3>
+        </article>
+
+        <article class="card">
+          <div class="icon"><i class="fas fa-handshake"></i></div>
+          <h3>Private Bookings</h3>
+        </article>
+
+        <article class="card">
+          <div class="icon"><i class="fas fa-microphone"></i></div>
+          <h3>Events & Personal Appearances</h3>
+        </article>
+           <article class="card">
+          <div class="icon"><i class="fas fa-ticket-alt"></i></div>
+          <h3>VIP Tickets</h3>
+        </article>
+
+        <article class="card">
+          <div class="icon"><i class="fas fa-calendar"></i></div>
+          <h3>Show Booking</h3>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Roster -->
+  <section id="roster">
+    <div class="container">
+      <div class="section-head">
+        <h2>Talent roster</h2>
+      </div>
+
+      <div class="talent">
+        <article class="card">
+          <img src="jason.jpeg" alt="Headshot of Jason Momoa">
+          <h3>Jason Momoa</h3>
+          <p class="muted">Actor</p>
+        </article>
+
+           <article class="card">
+          <img src="dwayne.jpeg" alt="Headshot of Dwayne Johnson">
+          <h3>Dwayne Johnson</h3>
+          <p class="muted">Actor</p>
+        </article>
+
+        <article class="card">
+          <img src="david.jpeg" alt="Headshot of David Wilson">
+          <h3>David Wilson</h3>
+          <p class="muted">Actor • Host</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section id="testimonials">
+    <div class="container">
+      <div class="section-head">
+        <h2>What clients say</h2>
+      </div>
+
+      <div class="testimonials">
+        <article class="card">
+          <p class="quote">“Seamless from brief to broadcast. The team nailed our casting and handled everything impeccably.”</p>
+          <strong>Series Producer</strong>
+        </article>
+      </div>
+    </div>
+  </section>
+
+    <!-- Contact -->
+  <section id="contact">
+    <div class="container">
+      <div class="contact-form">
+        <h2>Make enquiry</h2>
+        <form id="messageForm">
+          <div class="form-group">
+            <label for="name">Name</label>
+            <input type="text" id="name" placeholder="Your Name" required>
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" placeholder="Your Email" required>
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" placeholder="Your Message" required></textarea>
+          </div>
+          <button type="submit" class="btn">Send Message</button>
+        </form>
+        <div id="formMessage" class="form-message"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container foot">
+      <div>&copy; <span id="year"></span> StarConnect Tickets. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script>
+    // Set current year in footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+    
+    // Mobile menu functionality
+    const hamburger = document.getElementById('hamburger');
+    const mobileNav = document.getElementById('mobile-nav');
+    const overlay = document.getElementById('overlay');
+    const closeMenu = document.getElementById('close-menu');
+    
+    function openMobileNav() {
+      mobileNav.classList.add('active');
+      overlay.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+    
+    function closeMobileNav() {
+      mobileNav.classList.remove('active');
+      overlay.classList.remove('active');
+      document.body.style.overflow = 'auto';
+    }
+    
+    hamburger.addEventListener('click', openMobileNav);
+    closeMenu.addEventListener('click', closeMobileNav);
+    overlay.addEventListener('click', closeMobileNav);
+    
+    // Close menu when clicking outside
+    document.addEventListener('click', (e) => {
+      if (mobileNav.classList.contains('active') && !mobileNav.contains(e.target) && e.target !== hamburger) {
+        closeMobileNav();
+      }
+    });
+  </script>
+</body>
+</html>
